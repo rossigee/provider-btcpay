@@ -49,7 +49,7 @@ XPKGS = provider-btcpay
 xpkg.build.provider-btcpay: do.build.images
 
 # Setup Package Metadata
-CROSSPLANE_VERSION = 1.19.0
+CROSSPLANE_VERSION = 2.5.0
 -include build/makelib/local.xpkg.mk
 -include build/makelib/controlplane.mk
 
