@@ -182,7 +182,6 @@ func (c *external) Create(ctx context.Context, mg resource.Managed) (managed.Ext
 	cr.Status.AtProvider.ID = apiKey.ID
 	cr.Status.AtProvider.Label = apiKey.Label
 	cr.Status.AtProvider.Permissions = apiKey.Permissions
-	cr.Status.AtProvider.ApiKey = apiKey.ApiKey
 
 	return managed.ExternalCreation{
 		ConnectionDetails: managed.ConnectionDetails{

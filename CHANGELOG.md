@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.19.12] - 2026-12-25
+
+### Fixed
+- Stop writing the created BTCPay API key into `status.atProvider.apiKey`. The key is only returned in the connection secret.
+- ProviderConfig reconciler skips status writes when nothing changed, so no-op reconciles no longer re-trigger themselves.
+
+### Changed
+- Built with Go 1.27.5 (previously 1.27.4) to clear govulncheck stdlib findings.
+- Bumped Go module dependencies (OpenTelemetry and controller-runtime). Crossplane runtime remains on the rossigee fork `v2.5.0-dev-5`.
+
+### CI
+- Release workflow enforces a `vMAJOR.MINOR.PATCH` tag, that the tag matches the `VERSION` file, and that the tag points at `origin/master`.
+
+### Tests
+- Added ApiKey controller tests covering observe/create/delete and the connection-secret-only key path.
+- Added ProviderConfig controller tests.
+
 ## [v0.19.10] - 2026-11-12
 
 ### Changed
