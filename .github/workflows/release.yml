@@ -1,5 +1,5 @@
 # Standardized Release Template for Crossplane Providers
-# Version: 2026-09-08 - Updated for Go 1.27.4 and modern actions
+# Version: 2026-12-25 - Updated for Go 1.27.5 and modern actions
 #
 # This template handles ALL publishing for releases
 # - Only runs on version tag creation to avoid conflicts with CI
@@ -27,7 +27,7 @@ on:
         type: string
 
 env:
-  GO_VERSION: '1.27.4'
+  GO_VERSION: '1.27.5'
 
 jobs:
   release:
@@ -53,11 +53,17 @@ jobs:
 
       - name: Determine Version
         id: version
+        shell: bash
         run: |
+          set -euo pipefail
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             VERSION="${{ github.event.inputs.version }}"
           else
             VERSION="${GITHUB_REF#refs/tags/}"
+          fi
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release version: $VERSION" >&2
+            exit 1
           fi
           version_file="$(<VERSION)"
           version_file="${version_file#"${version_file%%[![:space:]]*}"}"
@@ -66,7 +72,12 @@ jobs:
             echo "VERSION file ($version_file) does not match release tag ($VERSION)" >&2
             exit 1
           fi
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+          git fetch origin master
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/master)" ]]; then
+            echo "Release tag must point at the current origin/master commit" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Detected version: $VERSION"
 
       - name: Set up Docker Buildx

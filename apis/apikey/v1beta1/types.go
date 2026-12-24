@@ -37,7 +37,8 @@ type ApiKeyObservation struct {
 	// ID is the unique identifier of the API key.
 	ID string `json:"id,omitempty"`
 
-	// ApiKey is the actual API key value (only returned on creation).
+	// ApiKey is unused. The created key is written only to the connection
+	// secret (writeConnectionSecretToRef), never to status.
 	// +optional
 	ApiKey string `json:"apiKey,omitempty"`
 
